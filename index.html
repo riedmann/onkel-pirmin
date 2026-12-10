@@ -1,126 +1,452 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Onkel Pirmin &amp; s'Spätabach Orcheschtr</title>
-<meta name="claude:search" content="Eine kleine Bandseite für Onkel Pirmin & s'Spätabach-Orcheschter. Das Bandfoto einer holzigen Beizentür voller Sticker füllt den Hintergrund, darüber Schreibmaschinenschrift in Kleinbuchstaben und zwei Links zu Spotify und Instagram. Eine Mini-Website oder Link-in-Bio-Seite für eine Mundart-Band.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE: rau, warm, Beizentür um Mitternacht – Mundart, Sticker, Holz.
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Onkel Pirmin &amp; s'Spätabach Orcheschtr</title>
+    <meta
+      name="claude:search"
+      content="Eine kleine Bandseite für Onkel Pirmin & s'Spätabach-Orcheschter. Das Bandfoto einer holzigen Beizentür voller Sticker füllt den Hintergrund, darüber Schreibmaschinenschrift in Kleinbuchstaben und zwei Links zu Spotify und Instagram. Eine Mini-Website oder Link-in-Bio-Seite für eine Mundart-Band."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* VOICE: rau, warm, Beizentür um Mitternacht – Mundart, Sticker, Holz.
    IDEA: das Cover selbst ist die Seite; darunter Zettel, die man an die Tür klebt.
    PICTURE: das Bandfoto (Holztür voller Sticker) als ganzer Hintergrund, Titel steckt schon im Bild.
    COLOUR and TYPE: fast schwarzes Holzbraun, Kupferorange aus dem Foto, gebrochenes Weiß; Special Elite + Courier Prime, alles klein.
    LAYOUT: Cover füllt den ersten Bildschirm, darunter zwei Link-Zettel, kurzer Text, Fuß – alles über dem abgedunkelten Foto. */
-:root{color-scheme:dark;--bg:#120a05;--ink:#f3ebe0;--muted:#c9b8a3;--copper:#d9772e;--line:rgba(243,235,224,.22);--glass:rgba(18,10,5,.62)}
-*{box-sizing:border-box;min-width:0}
-html{background:var(--bg)}
-body{margin:0;color:var(--ink);font:17px/1.6 "Courier Prime","Courier New",monospace;overflow-x:clip;text-transform:lowercase;position:relative}
-body::before{content:"";position:fixed;inset:-40px;z-index:-2;background:url(cover.jpg) center/cover no-repeat;filter:blur(14px) saturate(1.1)}
-body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(18,10,5,.55),rgba(18,10,5,.82))}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.wrap{max-width:980px;margin:0 auto}
-a{color:inherit}
-:focus-visible{outline:2px dashed var(--copper);outline-offset:4px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+      :root {
+        color-scheme: dark;
+        --bg: #120a05;
+        --ink: #f3ebe0;
+        --muted: #c9b8a3;
+        --copper: #d9772e;
+        --line: rgba(243, 235, 224, 0.22);
+        --glass: rgba(18, 10, 5, 0.62);
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        background: var(--bg);
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font:
+          17px/1.6 "Courier Prime",
+          "Courier New",
+          monospace;
+        overflow-x: clip;
+        text-transform: lowercase;
+        position: relative;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: -40px;
+        z-index: -2;
+        background: url(cover.jpg) center/cover no-repeat;
+        filter: blur(14px) saturate(1.1);
+      }
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(
+          rgba(18, 10, 5, 0.55),
+          rgba(18, 10, 5, 0.82)
+        );
+      }
+      .band {
+        padding: clamp(28px, 4vw, 64px) max(5vw, 16px);
+      }
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 2px dashed var(--copper);
+        outline-offset: 4px;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
 
-.cover{height:min(100svh,100vw);min-height:340px;background:url(cover.jpg) center 46%/cover no-repeat;position:relative;
- box-shadow:inset 0 -140px 120px -40px var(--bg)}
-.cover::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,transparent 40%,rgba(18,10,5,.45));pointer-events:none}
-.hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font:15px "Special Elite",monospace;color:var(--muted);text-decoration:none;padding:12px;z-index:1}
-.hint span{display:inline-block;animation:bob 2.4s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(5px)}}
-@media(prefers-reduced-motion:reduce){.hint span{animation:none}}
+      .cover {
+        height: min(100svh, 100vw);
+        min-height: 340px;
+        background: url(cover.jpg) center 46% / cover no-repeat;
+        position: relative;
+        box-shadow: inset 0 -140px 120px -40px var(--bg);
+      }
+      .cover::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at 50% 46%,
+          transparent 40%,
+          rgba(18, 10, 5, 0.45)
+        );
+        pointer-events: none;
+      }
+      .hint {
+        position: absolute;
+        left: 50%;
+        bottom: 18px;
+        transform: translateX(-50%);
+        font:
+          15px "Special Elite",
+          monospace;
+        color: var(--muted);
+        text-decoration: none;
+        padding: 12px;
+        z-index: 1;
+      }
+      .hint span {
+        display: inline-block;
+        animation: bob 2.4s ease-in-out infinite;
+      }
+      @keyframes bob {
+        50% {
+          transform: translateY(5px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hint span {
+          animation: none;
+        }
+      }
 
-.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.5vw,28px)}
-.tab{display:flex;align-items:center;gap:18px;padding:22px 24px;min-height:96px;background:var(--glass);backdrop-filter:blur(6px);
- border:1px solid var(--line);text-decoration:none;transition:transform .15s,border-color .15s;position:relative}
-.tab::before{content:"";position:absolute;top:-9px;left:50%;width:70px;height:18px;margin-left:-35px;background:rgba(232,214,180,.55);transform:rotate(-3deg)}
-.links .tab:nth-child(2)::before{transform:rotate(4deg)}
-.tab:hover{transform:rotate(-.6deg);border-color:var(--copper)}
-.tab svg{flex:none;width:44px;height:44px}
-.tab b{display:block;font:400 26px/1.1 "Special Elite",monospace}
-.tab span{color:var(--muted);font-size:15px}
-.tab .go{margin-left:auto;font-size:26px;color:var(--copper)}
-@media(prefers-reduced-motion:reduce){.tab{transition:none}.tab:hover{transform:none}}
+      .links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(14px, 2.5vw, 28px);
+      }
+      .tab {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 22px 24px;
+        min-height: 96px;
+        background: var(--glass);
+        backdrop-filter: blur(6px);
+        border: 1px solid var(--line);
+        text-decoration: none;
+        transition:
+          transform 0.15s,
+          border-color 0.15s;
+        position: relative;
+      }
+      .tab::before {
+        content: "";
+        position: absolute;
+        top: -9px;
+        left: 50%;
+        width: 70px;
+        height: 18px;
+        margin-left: -35px;
+        background: rgba(232, 214, 180, 0.55);
+        transform: rotate(-3deg);
+      }
+      .links .tab:nth-child(2)::before {
+        transform: rotate(4deg);
+      }
+      .tab:hover {
+        transform: rotate(-0.6deg);
+        border-color: var(--copper);
+      }
+      .tab svg {
+        flex: none;
+        width: 44px;
+        height: 44px;
+      }
+      .tab b {
+        display: block;
+        font:
+          400 26px/1.1 "Special Elite",
+          monospace;
+      }
+      .tab span {
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .tab .go {
+        margin-left: auto;
+        font-size: 26px;
+        color: var(--copper);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tab {
+          transition: none;
+        }
+        .tab:hover {
+          transform: none;
+        }
+      }
 
-h2{font:400 clamp(28px,4.5vw,42px)/1.05 "Special Elite",monospace;margin:0 0 14px;text-wrap:balance}
-.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
-.about p{max-width:60ch;margin:0 0 12px}
-.card{background:var(--glass);backdrop-filter:blur(6px);border:1px solid var(--line);padding:22px 24px}
-.card dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}
-.card dt{font-family:"Special Elite",monospace}.card dd{margin:0;color:var(--muted)}
-.card a{text-decoration-color:var(--copper);text-underline-offset:3px}
-.note{font-size:13px;color:var(--muted)}
+      h2 {
+        font:
+          400 clamp(28px, 4.5vw, 42px)/1.05 "Special Elite",
+          monospace;
+        margin: 0 0 14px;
+        text-wrap: balance;
+      }
+      .about {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .about p {
+        max-width: none;
+        text-transform: none;
+        margin: 0 0 12px;
+      }
+      .card {
+        background: var(--glass);
+        backdrop-filter: blur(6px);
+        border: 1px solid var(--line);
+        padding: 22px 24px;
+      }
+      .card dl {
+        margin: 0;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 8px 16px;
+      }
+      .card dt {
+        font-family: "Special Elite", monospace;
+      }
+      .card dd {
+        margin: 0;
+        color: var(--muted);
+      }
+      .card a {
+        text-decoration-color: var(--copper);
+        text-underline-offset: 3px;
+      }
+      .note {
+        font-size: 13px;
+        color: var(--muted);
+      }
 
-footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+      footer {
+        border-top: 1px solid var(--line);
+        font-size: 14px;
+        color: var(--muted);
+      }
+      footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 24px;
+        justify-content: space-between;
+      }
+      .imprint {
+        flex-basis: 100%;
+      }
+      .imprint summary {
+        cursor: pointer;
+        display: inline-block;
+        padding: 10px 0;
+        min-height: 44px;
+        font-family: "Special Elite", monospace;
+        text-decoration: underline;
+        text-decoration-color: var(--copper);
+        text-underline-offset: 3px;
+      }
+      .imprint summary::-webkit-details-marker {
+        display: none;
+      }
+      .imprint-body {
+        text-transform: none;
+        max-width: 70ch;
+        padding-top: 6px;
+      }
+      .imprint-body h3 {
+        font:
+          400 15px "Special Elite",
+          monospace;
+        color: var(--ink);
+        margin: 16px 0 4px;
+      }
+      .imprint-body p {
+        margin: 0 0 6px;
+      }
+      .blank {
+        color: var(--copper);
+        border-bottom: 1px dashed var(--copper);
+      }
 
-@media(max-width:600px){.links,.about{grid-template-columns:minmax(0,1fr)}.links{gap:24px}.tab{padding:18px}.tab b{font-size:22px}}
-</style>
-</head>
-<body>
+      @media (max-width: 600px) {
+        .links,
+        .about {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .links {
+          gap: 24px;
+        }
+        .tab {
+          padding: 18px;
+        }
+        .tab b {
+          font-size: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header
+      class="cover"
+      role="img"
+      aria-label="Holztür einer Beiz voller Sticker, darüber der Schriftzug onkel pirmin & s'spätabach-orcheschter"
+    >
+      <h1 class="sr">Onkel Pirmin &amp; s'Spätabach-Orcheschter</h1>
+      <a class="hint" href="#losa"><span>↓</span> losa &amp; luaga</a>
+    </header>
 
-<header class="cover" role="img" aria-label="Holztür einer Beiz voller Sticker, darüber der Schriftzug onkel pirmin & s'spätabach-orcheschter">
-  <h1 class="sr">Onkel Pirmin &amp; s'Spätabach-Orcheschter</h1>
-  <a class="hint" href="#losa"><span>↓</span> losa &amp; luaga</a>
-</header>
+    <main>
+      <section class="band" id="losa" aria-label="Links">
+        <div class="wrap links">
+          <a class="tab" id="spotify" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="24" fill="#1DB954" />
+              <path
+                d="M12 18c8-2.6 17-2 24 2.2M13.5 25c6.6-2 13.8-1.4 19.6 2M15 31.5c5.2-1.4 10.6-1 15 1.6"
+                stroke="#120a05"
+                stroke-width="3.2"
+                fill="none"
+                stroke-linecap="round"
+              />
+            </svg>
+            <div><b>spotify</b></div>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+          <a class="tab" id="instagram" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <defs>
+                <linearGradient id="ig" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" stop-color="#feda75" />
+                  <stop offset=".35" stop-color="#fa7e1e" />
+                  <stop offset=".65" stop-color="#d62976" />
+                  <stop offset="1" stop-color="#4f5bd5" />
+                </linearGradient>
+              </defs>
+              <rect width="48" height="48" rx="13" fill="url(#ig)" />
+              <rect
+                x="11"
+                y="11"
+                width="26"
+                height="26"
+                rx="8"
+                stroke="#fff"
+                stroke-width="3"
+                fill="none"
+              />
+              <circle
+                cx="24"
+                cy="24"
+                r="6.5"
+                stroke="#fff"
+                stroke-width="3"
+                fill="none"
+              />
+              <circle cx="32" cy="16" r="2" fill="#fff" />
+            </svg>
+            <div><b>instagram</b></div>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
 
-<main>
-  <section class="band" id="losa" aria-label="Links">
-    <div class="wrap links">
-      <a class="tab" id="spotify" href="#" target="_blank" rel="noopener">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#1DB954"/><path d="M12 18c8-2.6 17-2 24 2.2M13.5 25c6.6-2 13.8-1.4 19.6 2M15 31.5c5.2-1.4 10.6-1 15 1.6" stroke="#120a05" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>
-        <div><b>spotify</b><span>losa, wo d'lieder sind</span></div>
-        <span class="go" aria-hidden="true">→</span>
-      </a>
-      <a class="tab" id="instagram" href="#" target="_blank" rel="noopener">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".65" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#ig)"/><rect x="11" y="11" width="26" height="26" rx="8" stroke="#fff" stroke-width="3" fill="none"/><circle cx="24" cy="24" r="6.5" stroke="#fff" stroke-width="3" fill="none"/><circle cx="32" cy="16" r="2" fill="#fff"/></svg>
-        <div><b>instagram</b><span>fotos, videos, neuigkeita</span></div>
-        <span class="go" aria-hidden="true">→</span>
-      </a>
-    </div>
-  </section>
+      <section class="band" style="padding-top: 0">
+        <div class="wrap about">
+          <div>
+            <p>
+              Onkel Pirmin &amp; s'Spätabach Orcheschtr machand Liadr übrs
+              Leaba. Dr Engl macht dr Afang, abr am Spätabach wird alls
+              diskutiert. Drum zühand öu warm a. As goht bald witr! Und losand
+              schüa ine und trinkand a Bier im Engl. I louf drwil amol huam. Ine
+              in Spätabach!
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
 
-  <section class="band" style="padding-top:0">
-    <div class="wrap about">
-      <div>
-        <h2>griaß di bim orcheschter</h2>
-        <p>onkel pirmin und sis spätabach-orcheschter spielend musig, wo ma mitsinga, mitschunkla und mitlacha ka – meistens erscht, wenn d'sunna scho hinterm berg isch.</p>
-        <p>neue songs, uftritt und bilder vo da bühne gits uf instagram. zum losa: eifach uf spotify.</p>
-        <p class="note">beispieltext – gern durch eigene worte ersetzen.</p>
+    <footer class="band">
+      <div class="wrap">
+        <span
+          >© <span id="yr"></span> onkel pirmin &amp;
+          s'spätabach-orcheschter</span
+        >
+        <details class="imprint" id="impressum">
+          <summary>impressum</summary>
+          <div class="imprint-body">
+            <h3>Offenlegung gemäß § 25 MedienG und Informationen gemäß § 5 ECG</h3>
+            <p>
+              Medieninhaber und für den Inhalt verantwortlich:<br />
+              Pirmin von Spätenbach<br />
+              Spätenbach 99<br />
+              Österreich
+            </p>
+            <p>
+              E-Mail:
+              <a href="mailto:info@pirmin.rocks">info@pirmin.rocks</a>
+            </p>
+            <h3>Blattlinie</h3>
+            <p>
+              Informationen über die Band Onkel Pirmin &amp; s'Spätabach
+              Orcheschtr, ihre Musik und Auftritte.
+            </p>
+            <h3>Haftung für Links</h3>
+            <p>
+              Diese Seite verlinkt auf externe Angebote (Spotify, Instagram).
+              Für deren Inhalte sind ausschließlich die jeweiligen Betreiber
+              verantwortlich.
+            </p>
+            <h3>Urheberrecht</h3>
+            <p>
+              Texte, Bilder und Musik gehören Onkel Pirmin &amp; s'Spätabach
+              Orcheschtr. Eine Verwendung ist nur mit Zustimmung erlaubt.
+            </p>
+          </div>
+        </details>
       </div>
-      <div class="card">
-        <dl>
-          <dt>musig</dt><dd><a href="#" data-link="spotify">uf spotify</a></dd>
-          <dt>bilder</dt><dd><a href="#" data-link="instagram">uf instagram</a></dd>
-          <dt>wann</dt><dd>am liabschta spät am obed</dd>
-        </dl>
-      </div>
-    </div>
-  </section>
-</main>
+    </footer>
 
-<footer class="band">
-  <div class="wrap"><span>© <span id="yr"></span> onkel pirmin &amp; s'spätabach-orcheschter</span><span>pfiat di – bis zum nächschta mol!</span></div>
-</footer>
-
-<script>
-{
-  // Hier die echten Profil-Links eintragen:
-  const LINKS = {
-    spotify: "https://open.spotify.com/artist/7IDkhmx9Mx9nNQDTDDsqA5",
-    instagram: "https://www.instagram.com/onkel_pirmin/"
-  };
-  for (const [k, url] of Object.entries(LINKS)) {
-    for (const a of document.querySelectorAll(`#${k}, [data-link="${k}"]`)) {
-      a.href = url; a.target = "_blank"; a.rel = "noopener";
-    }
-  }
-  document.getElementById("yr").textContent = new Date().getFullYear();
-}
-</script>
-</body>
+    <script>
+      {
+        // Hier die echten Profil-Links eintragen:
+        const LINKS = {
+          spotify: "https://open.spotify.com/artist/7IDkhmx9Mx9nNQDTDDsqA5",
+          instagram: "https://www.instagram.com/onkel_pirmin/",
+        };
+        for (const [k, url] of Object.entries(LINKS)) {
+          for (const a of document.querySelectorAll(
+            `#${k}, [data-link="${k}"]`,
+          )) {
+            a.href = url;
+            a.target = "_blank";
+            a.rel = "noopener";
+          }
+        }
+        document.getElementById("yr").textContent = new Date().getFullYear();
+      }
+    </script>
+  </body>
 </html>
