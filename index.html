@@ -3,10 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Onkel Pirmin &amp; s'Spätabach Orcheschtr</title>
+    <title>Onkel Pirmin &amp; s'Spätabach-Orcheschtr</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="theme-color" content="#120a05" />
     <meta
       name="claude:search"
-      content="Eine kleine Bandseite für Onkel Pirmin & s'Spätabach-Orcheschter. Das Bandfoto einer holzigen Beizentür voller Sticker füllt den Hintergrund, darüber Schreibmaschinenschrift in Kleinbuchstaben und zwei Links zu Spotify und Instagram. Eine Mini-Website oder Link-in-Bio-Seite für eine Mundart-Band."
+      content="Eine kleine Bandseite für Onkel Pirmin & s'Spätabach-Orcheschtr. Das Bandfoto einer holzigen Beizentür voller Sticker füllt den Hintergrund, darüber Schreibmaschinenschrift in Kleinbuchstaben und zwei Links zu Spotify und Instagram. Eine Mini-Website oder Link-in-Bio-Seite für eine Mundart-Band."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -256,6 +259,15 @@
         gap: 10px 24px;
         justify-content: space-between;
       }
+      footer .name {
+        text-transform: none;
+      }
+      footer .epk {
+        font-family: "Special Elite", monospace;
+        color: var(--ink);
+        text-decoration-color: var(--copper);
+        text-underline-offset: 3px;
+      }
       .imprint {
         flex-basis: 100%;
       }
@@ -315,7 +327,7 @@
       role="img"
       aria-label="Holztür einer Beiz voller Sticker, darüber der Schriftzug onkel pirmin & s'spätabach-orcheschter"
     >
-      <h1 class="sr">Onkel Pirmin &amp; s'Spätabach-Orcheschter</h1>
+      <h1 class="sr">Onkel Pirmin &amp; s'Spätabach-Orcheschtr</h1>
       <a class="hint" href="#losa"><span>↓</span> losa &amp; luaga</a>
     </header>
 
@@ -377,7 +389,7 @@
         <div class="wrap about">
           <div>
             <p>
-              Onkel Pirmin &amp; s'Spätabach Orcheschtr machand Liadr übrs
+              Onkel Pirmin &amp; s'Spätabach-Orcheschtr machand Liadr übrs
               Leaba. Dr Engl macht dr Afang, abr am Spätabach wird alls
               diskutiert. Drum zühand öu warm a. As goht bald witr! Und losand
               schüa ine und trinkand a Bier im Engl. I louf drwil amol huam. Ine
@@ -391,17 +403,19 @@
     <footer class="band">
       <div class="wrap">
         <span
-          >© <span id="yr"></span> onkel pirmin &amp;
-          s'spätabach-orcheschter</span
+          >© <span id="yr"></span>
+          <span class="name">Onkel Pirmin &amp; s'Spätabach-Orcheschtr</span></span
         >
+        <a class="epk" href="epk.html">presse · epk</a>
         <details class="imprint" id="impressum">
           <summary>impressum</summary>
           <div class="imprint-body">
             <h3>Offenlegung gemäß § 25 MedienG und Informationen gemäß § 5 ECG</h3>
             <p>
               Medieninhaber und für den Inhalt verantwortlich:<br />
-              Pirmin von Spätenbach<br />
-              Spätenbach 99<br />
+              Andreas Riedmann<br />
+              Obere Härte 8a<br />
+              6850 Dornbirn<br />
               Österreich
             </p>
             <p>
@@ -410,8 +424,8 @@
             </p>
             <h3>Blattlinie</h3>
             <p>
-              Informationen über die Band Onkel Pirmin &amp; s'Spätabach
-              Orcheschtr, ihre Musik und Auftritte.
+              Informationen über die Band Onkel Pirmin &amp;
+              s'Spätabach-Orcheschtr, ihre Musik und Auftritte.
             </p>
             <h3>Haftung für Links</h3>
             <p>
@@ -421,8 +435,8 @@
             </p>
             <h3>Urheberrecht</h3>
             <p>
-              Texte, Bilder und Musik gehören Onkel Pirmin &amp; s'Spätabach
-              Orcheschtr. Eine Verwendung ist nur mit Zustimmung erlaubt.
+              Texte, Bilder und Musik gehören Onkel Pirmin &amp;
+              s'Spätabach-Orcheschtr. Eine Verwendung ist nur mit Zustimmung erlaubt.
             </p>
           </div>
         </details>
@@ -446,6 +460,9 @@
           }
         }
         document.getElementById("yr").textContent = new Date().getFullYear();
+        if (location.hash === "#impressum") {
+          document.getElementById("impressum").open = true;
+        }
       }
     </script>
   </body>

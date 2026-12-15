@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EPK – Onkel Pirmin &amp; s'Spätabach-Orcheschtr</title>
+    <meta
+      name="claude:search"
+      content="Elektronisches Pressekit (EPK) zur Single Engl von Onkel Pirmin & s'Spätabach-Orcheschtr. Mit Fakten auf einen Blick, Hörprobe, vollständigem Pressetext, Pressefotos mit Fotonachweis zum Herunterladen und Kontakt. Dunkles Holzbraun, Schreibmaschinenschrift, wie die Bandseite."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="theme-color" content="#120a05" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* VOICE: wie die Bandseite – Beizentür, Holz, Mundart; aber sachlich genug für Redaktionen.
+   IDEA: ein Pressemappe-Zettelstapel, an dieselbe Tür geheftet.
+   PICTURE: das Single-Cover groß neben den Fakten, darunter die Pressefotos.
+   COLOUR and TYPE: Holzbraun, Kupfer, gebrochenes Weiß; Special Elite für Titel, Courier Prime für Text.
+   LAYOUT: Kopf mit Cover + Fakten, Hören, Pressetext, Bilder & Ton, Kontakt. */
+      :root {
+        color-scheme: dark;
+        --bg: #120a05;
+        --ink: #f3ebe0;
+        --muted: #c9b8a3;
+        --copper: #d9772e;
+        --line: rgba(243, 235, 224, 0.22);
+        --glass: rgba(18, 10, 5, 0.66);
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        background: var(--bg);
+        scroll-padding-top: 24px;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font: 17px/1.6 "Courier Prime", "Courier New", monospace;
+        overflow-x: clip;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: -40px;
+        z-index: -2;
+        background: url(cover.jpg) center/cover no-repeat;
+        filter: blur(16px) saturate(1.1);
+      }
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(rgba(18, 10, 5, 0.7), rgba(18, 10, 5, 0.9));
+      }
+      .band {
+        padding: clamp(24px, 4vw, 56px) max(5vw, 16px);
+      }
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+      }
+      a {
+        color: inherit;
+        text-decoration-color: var(--copper);
+        text-underline-offset: 3px;
+      }
+      :focus-visible {
+        outline: 2px dashed var(--copper);
+        outline-offset: 4px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Special Elite", monospace;
+        font-weight: 400;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(32px, 5.5vw, 52px);
+        line-height: 1.05;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: clamp(26px, 3.6vw, 34px);
+        line-height: 1.1;
+        margin: 0 0 16px;
+      }
+      h3 {
+        font-size: 20px;
+        margin: 28px 0 8px;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .top a {
+        display: inline-block;
+        padding: 10px 0;
+      }
+      .sheet {
+        background: var(--glass);
+        backdrop-filter: blur(6px);
+        border: 1px solid var(--line);
+        padding: clamp(18px, 3vw, 32px);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: clamp(20px, 4vw, 44px);
+        align-items: center;
+      }
+      .hero img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        display: block;
+        background: #2a1a0e;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+      }
+      .kicker {
+        color: var(--copper);
+        margin: 0 0 6px;
+      }
+      dl.facts {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 6px 18px;
+        margin: 20px 0 0;
+      }
+      .facts dt {
+        font-family: "Special Elite", monospace;
+        color: var(--muted);
+      }
+      .facts dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .listen {
+        display: grid;
+        gap: 16px;
+      }
+      .listen iframe {
+        width: 100%;
+        height: 152px;
+        border: 0;
+        border-radius: 12px;
+      }
+      audio {
+        width: 100%;
+      }
+
+      .press {
+        max-width: 68ch;
+      }
+      .press .date {
+        color: var(--muted);
+      }
+      .press .lead {
+        font-weight: 700;
+      }
+      .press p {
+        margin: 0 0 14px;
+      }
+      .press blockquote {
+        margin: 0 0 14px;
+        padding-left: 16px;
+        border-left: 2px solid var(--copper);
+        font-style: italic;
+      }
+      .copy {
+        font: 15px "Courier Prime", monospace;
+        color: var(--ink);
+        background: transparent;
+        border: 1px solid var(--line);
+        padding: 10px 16px;
+        min-height: 44px;
+        cursor: pointer;
+        margin-bottom: 18px;
+      }
+      .copy:hover {
+        border-color: var(--copper);
+      }
+
+      .media {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(14px, 2.5vw, 24px);
+      }
+      .media figure {
+        margin: 0;
+        display: grid;
+        gap: 8px;
+        align-content: start;
+      }
+      .media img {
+        width: 100%;
+        aspect-ratio: 3/2;
+        object-fit: cover;
+        display: block;
+        background: #2a1a0e;
+      }
+      .media figcaption {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .media figcaption b {
+        color: var(--ink);
+        font-weight: 400;
+        font-family: "Special Elite", monospace;
+        display: block;
+        font-size: 16px;
+      }
+      .dl {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 8px 0;
+        color: var(--ink);
+      }
+      .audio-files {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 28px;
+        margin-top: 18px;
+      }
+      .note {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .contact {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px 28px;
+      }
+      .contact p {
+        margin: 0;
+      }
+      .nowrap {
+        white-space: nowrap;
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      @media (max-width: 720px) {
+        .hero,
+        .contact {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .media {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .hero img {
+          max-width: 420px;
+        }
+      }
+      @media (max-width: 600px) {
+        .facts {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .facts dd {
+          margin-bottom: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="band" style="padding-bottom: 0">
+      <div class="wrap top">
+        <a href="index.html">← zurück zur seite</a>
+        <span>Pressetext zur freien Veröffentlichung</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="band">
+        <div class="wrap hero">
+          <img
+            src="press/OnkelPirmin_Engl_Cover.jpg"
+            alt="Cover der Single Engl: Holztür voller Sticker mit dem Schriftzug ENGL"
+            width="2304"
+            height="1792"
+          />
+          <div>
+            <p class="kicker">EPK · Single „Engl“</p>
+            <h1>Onkel Pirmin &amp; s'Spätabach-Orcheschtr</h1>
+            <dl class="facts">
+              <dt>Song</dt>
+              <dd>„Engl“ <span class="nowrap">(3:32)</span></dd>
+              <dt>Veröffentlicht</dt>
+              <dd class="nowrap">10. Dezember 2026</dd>
+              <dt>Anhören</dt>
+              <dd>
+                <a href="https://open.spotify.com/track/6r2jUMimJLUSnv2LHiOcqy" target="_blank" rel="noopener">Spotify</a>
+              </dd>
+              <dt>Instagram</dt>
+              <dd>
+                <a href="https://www.instagram.com/onkel_pirmin/" target="_blank" rel="noopener">@onkel_pirmin</a>
+              </dd>
+              <dt>Website</dt>
+              <dd><a href="https://www.pirmin.rocks" target="_blank" rel="noopener">pirmin.rocks</a></dd>
+              <dt>Mehr</dt>
+              <dd><a href="https://www.riedmann.rocks" target="_blank" rel="noopener">riedmann.rocks</a></dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" style="padding-top: 0" aria-labelledby="h-hoeren">
+        <div class="wrap sheet listen">
+          <h2 id="h-hoeren" style="margin: 0">Reinhören</h2>
+          <iframe
+            src="https://open.spotify.com/embed/track/6r2jUMimJLUSnv2LHiOcqy?theme=0"
+            title="Engl auf Spotify"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+          ></iframe>
+          <audio controls preload="none" src="press/Engl.mp3">
+            <a href="press/Engl.mp3">Engl.mp3</a>
+          </audio>
+        </div>
+      </section>
+
+      <section class="band" style="padding-top: 0" aria-labelledby="h-text">
+        <div class="wrap sheet">
+          <h2 id="h-text">Pressetext</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-bottom:18px">
+            <button class="copy" id="copy" type="button" style="margin:0">Pressetext kopieren</button>
+            <a class="dl" href="press/Pressetext_Engl.pdf" download>↓ Pressetext als PDF</a>
+          </div>
+          <article class="press" id="presstext">
+            <p class="date">Dornbirn, 15. Dezember 2026</p>
+            <h3 style="margin-top: 0">Who the fuck is Pirmin?</h3>
+            <p class="lead">
+              Onkel Pirmin &amp; s'Spätabach-Orcheschtr widmen dem Dornbirner
+              Kultlokal Engel ein eigenes Lied.
+            </p>
+            <p class="lead">
+              Ärzte, Pfarrer, Lastwagenfahrer, Sandler, Lehrer und Totengräber:
+              Im Engel in Dornbirn sitzen sie alle beieinander. Friedlich.
+              Entspannt. Respektvoll. Jetzt hat das Kultlokal sein eigenes Lied.
+              „Engl“ heißt es, gesungen im Dornbirner Dialekt von Onkel Pirmin
+              und seinem Spätabach-Orcheschtr. Wer hinter Pirmin steckt, soll
+              eigentlich geheim bleiben.
+            </p>
+            <p>
+              DORNBIRN. Wirtshäuser gibt es nicht mehr viele. Solche, die Kultur
+              und Musik hochleben lassen, eigentlich keine mehr. Außer dem Engel
+              im Dornbirner Oberdorf. Das weiß man in der Stadt. Und offenbar
+              weiß man es auch oben im Spätenbach.
+            </p>
+            <p>
+              Von dort kommt nämlich das neue Lied über das Kultlokal. „Engl“
+              ist seit dem 10. Dezember auf Spotify und allen gängigen
+              Plattformen zu hören. Es ist eine Liebeserklärung an ein Wirtshaus,
+              in dem alle gleich sind: „Döktr und Pfarrar und Laschtwagafahrer,
+              Banker und Dänkar, Richter und Stänker.“ Am Ende sitzen sie alle am
+              selben Tisch. „Ma trinkt zem a Bier, alle hockand bei dir.“
+            </p>
+            <h3>Ein Älpler mit Durst</h3>
+            <p>
+              Geschrieben hat das Lied Onkel Pirmin. Er ist Älpler auf einer
+              Schafalpe im Spätenbach, einer Bergparzelle hoch über Dornbirn. Von
+              dort oben schaut er aufs Tal und schreibt auf, was er sieht. Wenn er
+              herunterkommt, geht er zuerst in den Engel. „Engl nochm buggla und
+              schaffa, Engl kehr i bei dir i“, singt er im Refrain.
+            </p>
+            <p>
+              Offiziell ist über Pirmin nichts bekannt. Kein Interview, kein Name
+              auf dem Klingelschild. Wer hinter der Figur steckt, verrät die Band
+              nicht. Im Engel, so viel ist sicher, ist er Stammgast.
+            </p>
+            <h3>Echte Musik, pur</h3>
+            <p>
+              Musikalisch steht „Engl“ in der Tradition der Vorarlberger
+              Mundartlieder, wie sie Ulrich „Gaul“ Gabriel und Günther Sohm
+              geprägt haben. Ehrliche Texte im Dornbirner Dialekt, mal liebevoll,
+              mal bissig. Dazu handgemachte Musik ohne Schnickschnack.
+            </p>
+            <p>
+              Begleitet wird Pirmin vom Spätabach-Orcheschtr. Auch dessen
+              Mitglieder bleiben im Hintergrund. Im Mittelpunkt sollen die Lieder
+              stehen und die Menschen, von denen sie erzählen: Murar und
+              Schrienar, Sandlar und Lehrer, Gärtnar und Taxler. Und natürlich
+              „Heidis Verehrer“.
+            </p>
+            <h3>Unbezahlbar</h3>
+            <p>
+              In der Bridge wird es fast feierlich: „Di gits blos umol uf dr
+              Wealt, des kama nid zahla mit kuam Geld.“ Ein Satz, den viele
+              Dornbirner unterschreiben dürften. Ob Pirmin bald im Engel auftritt,
+              ist offen. Wer ihn treffen will, weiß jedenfalls, wo er suchen muss.
+            </p>
+            <h3>Gerüchte</h3>
+            <p>
+              Pirmin soll bereits ein ganzes Album aufgenommen haben, und darauf
+              warten spannende Themen: Titel wie „Moosmahdstroß“ oder
+              „Campusväre“ lassen auch politische Lieder vermuten.
+            </p>
+            <p>
+              Hartnäckig hält sich allerdings das Gerücht, dass hinter Pirmin der
+              Sänger und Gitarrist der Dornbirner Band riedmann steckt. Die Stimme
+              jedenfalls kommt einem bekannt vor. Who knows? Who the fuck is
+              Pirmin? Egal.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="band" style="padding-top: 0" aria-labelledby="h-media">
+        <div class="wrap sheet">
+          <h2 id="h-media">Bild- und Tonmaterial</h2>
+          <p class="note" style="margin-top: -6px">
+            Honorarfrei zur Berichterstattung über Onkel Pirmin. Bitte den
+            Fotonachweis angeben.
+          </p>
+          <div class="media">
+            <figure>
+              <img src="press/OnkelPirmin_Engl_Cover.jpg" alt="Cover der Single Engl" loading="lazy" />
+              <figcaption><b>Cover „Engl“</b>2304 × 1792 px · Foto: Heidi Unterscheider</figcaption>
+              <a class="dl" href="press/OnkelPirmin_Engl_Cover.jpg" download>↓ JPG herunterladen</a>
+            </figure>
+            <figure>
+              <img src="press/OnkelPirmin_Engl_Pressebild.jpg" alt="Pressebild: Onkel Pirmin mit Gitarre und Mütze vor schwarzem Hintergrund" loading="lazy" />
+              <figcaption><b>Onkel Pirmin</b>3000 × 2000 px · Foto: Renaldo Blum</figcaption>
+              <a class="dl" href="press/OnkelPirmin_Engl_Pressebild.jpg" download>↓ JPG herunterladen</a>
+            </figure>
+          </div>
+          <div class="audio-files">
+            <a class="dl" href="press/Engl.mp3" download>↓ Engl.mp3 <span class="note">(3:32, für Radio und Web)</span></a>
+            <a class="dl" href="press/Engl.wav" download>↓ Engl.wav <span class="note">(Studioqualität, 41 MB)</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" style="padding-top: 0" aria-labelledby="h-kontakt">
+        <div class="wrap sheet">
+          <h2 id="h-kontakt">Kontakt</h2>
+          <div class="contact">
+            <p>E-Mail: <a href="mailto:info@pirmin.rocks">info@pirmin.rocks</a></p>
+            <p>Telefon: <a class="nowrap" href="tel:+436507526520">+43 650 75 26 520</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="band">
+      <div class="wrap">
+        © <span id="yr"></span> Onkel Pirmin &amp; s'Spätabach-Orcheschtr ·
+        <a href="index.html#impressum">Impressum</a>
+      </div>
+    </footer>
+
+    <script>
+      {
+        document.getElementById("yr").textContent = new Date().getFullYear();
+        const btn = document.getElementById("copy");
+        btn.addEventListener("click", async () => {
+          const art = document.getElementById("presstext");
+          const text = [...art.children].map((el) => el.innerText.trim()).join("\n\n");
+          try {
+            await navigator.clipboard.writeText(text);
+            btn.textContent = "Kopiert ✓";
+          } catch {
+            const r = document.createRange();
+            r.selectNodeContents(art);
+            const s = getSelection();
+            s.removeAllRanges();
+            s.addRange(r);
+            btn.textContent = "Text markiert – jetzt kopieren";
+          }
+          setTimeout(() => (btn.textContent = "Pressetext kopieren"), 2500);
+        });
+      }
+    </script>
+  </body>
+</html>
