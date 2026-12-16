@@ -570,6 +570,7 @@
           <span class="name">Onkel Pirmin &amp; s'Spätabach-Orcheschtr</span></span
         >
         <a class="epk" href="epk.html">presse · epk</a>
+        <a class="epk" href="#" data-consent>statistik</a>
         <details class="imprint" id="impressum">
           <summary>impressum</summary>
           <div class="imprint-body">
@@ -600,6 +601,36 @@
             <p>
               Texte, Bilder und Musik gehören Onkel Pirmin &amp;
               s'Spätabach-Orcheschtr. Eine Verwendung ist nur mit Zustimmung erlaubt.
+            </p>
+            <h3 id="datenschutz">Datenschutz</h3>
+            <p>
+              Verantwortlich für die Datenverarbeitung ist der oben genannte
+              Medieninhaber. Die Seite wird über GitHub Pages (GitHub Inc., USA)
+              ausgeliefert; dabei verarbeitet GitHub technisch notwendige Daten
+              wie die IP-Adresse.
+            </p>
+            <p>
+              Google Analytics: Nur wenn du im Banner zustimmst, wird Google
+              Analytics 4 (Google Ireland Ltd.) geladen. Es setzt Cookies und
+              erfasst anonymisierte Nutzungsdaten (z. B. aufgerufene Seiten,
+              Gerät, ungefähre Region), um die Besucherzahlen auszuwerten.
+              IP-Adressen werden nicht gespeichert. Daten können dabei auch in
+              die USA übermittelt werden. Rechtsgrundlage ist deine Einwilligung
+              (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit über den
+              Link „statistik“ unten auf der Seite widerrufen.
+            </p>
+            <p>
+              Spotify: Der eingebettete Spotify-Player wird von Spotify AB
+              geladen. Dabei erhält Spotify deine IP-Adresse und kann Cookies
+              setzen. Es gilt die Datenschutzerklärung von Spotify.
+            </p>
+            <p>
+              Du hast das Recht auf Auskunft, Berichtigung, Löschung,
+              Einschränkung der Verarbeitung, Datenübertragbarkeit und
+              Widerspruch. Anfragen an
+              <a href="mailto:info@pirmin.rocks">info@pirmin.rocks</a>.
+              Beschwerden kannst du bei der Österreichischen Datenschutzbehörde
+              einbringen.
             </p>
           </div>
         </details>
@@ -677,10 +708,16 @@
           seeking = false;
         });
 
-        if (location.hash === "#impressum") {
-          document.getElementById("impressum").open = true;
-        }
+        const openImprint = () => {
+          if (location.hash === "#impressum" || location.hash === "#datenschutz") {
+            document.getElementById("impressum").open = true;
+            document.querySelector(location.hash).scrollIntoView();
+          }
+        };
+        openImprint();
+        addEventListener("hashchange", openImprint);
       }
     </script>
+    <script src="analytics.js"></script>
   </body>
 </html>
